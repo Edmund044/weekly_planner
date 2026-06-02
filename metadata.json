@@ -1,0 +1,6 @@
+{
+  "name": "Weekly Customer Meal Planner",
+  "description": "Build your custom weekly meal plan, customize meals with precise ingredients, view visual reports, and estimate inventory demand with EOQ calculations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
