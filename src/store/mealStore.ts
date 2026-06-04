@@ -65,17 +65,19 @@ interface MealState {
 }
 
 const FIRST_NAMES = [
-  'Sarah', 'Marcus', 'Chloe', 'David', 'Emily', 'Alexander', 'Olivia', 'James', 'Sophia', 'Benjamin',
-  'Isabella', 'William', 'Mia', 'Daniel', 'Charlotte', 'Ethan', 'Amelia', 'Michael', 'Harper', 'Lucas',
-  'Emma', 'Liam', 'Evelyn', 'Mason', 'Ella', 'Elijah', 'Logan', 'Aria', 'Oliver', 'Abigail',
-  'Noah', 'Lucas', 'Jackson', 'Aiden', 'Logan', 'Jack', 'Avery', 'Madison', 'Elizabeth', 'Aria-Rose'
+  'Sarah'
+  // 'Sarah', 'Marcus', 'Chloe', 'David', 'Emily', 'Alexander', 'Olivia', 'James', 'Sophia', 'Benjamin',
+  // 'Isabella', 'William', 'Mia', 'Daniel', 'Charlotte', 'Ethan', 'Amelia', 'Michael', 'Harper', 'Lucas',
+  // 'Emma', 'Liam', 'Evelyn', 'Mason', 'Ella', 'Elijah', 'Logan', 'Aria', 'Oliver', 'Abigail',
+  // 'Noah', 'Lucas', 'Jackson', 'Aiden', 'Logan', 'Jack', 'Avery', 'Madison', 'Elizabeth', 'Aria-Rose'
 ];
 
 const LAST_NAMES = [
-  'Jenkins', 'Vance', 'Lin', 'K.', 'Watson', 'Rodriguez', 'Chen', 'Smith', 'Taylor', 'Davis',
-  'Brown', 'Wilson', 'Anderson', 'Thomas', 'Jackson', 'White', 'Harris', 'Martin', 'Garcia', 'Clark',
-  'Lewis', 'Lee', 'Walker', 'Hall', 'Allen', 'Young', 'King', 'Wright', 'Hill', 'Scott',
-  'Green', 'Baker', 'Adams', 'Nelson', 'Carter', 'Mitchell', 'Perez', 'Roberts', 'Turner', 'Phillips'
+  'Jenkins'
+  // 'Jenkins', 'Vance', 'Lin', 'K.', 'Watson', 'Rodriguez', 'Chen', 'Smith', 'Taylor', 'Davis',
+  // 'Brown', 'Wilson', 'Anderson', 'Thomas', 'Jackson', 'White', 'Harris', 'Martin', 'Garcia', 'Clark',
+  // 'Lewis', 'Lee', 'Walker', 'Hall', 'Allen', 'Young', 'King', 'Wright', 'Hill', 'Scott',
+  // 'Green', 'Baker', 'Adams', 'Nelson', 'Carter', 'Mitchell', 'Perez', 'Roberts', 'Turner', 'Phillips'
 ];
 
 const PLANS: ('Basic' | 'Premium' | 'Standard' | 'Elite')[] = ['Basic', 'Standard', 'Premium', 'Elite'];
@@ -160,10 +162,10 @@ const generateSeededClients = (count: number): Client[] => {
   
   const anchorProfiles = [
     { name: 'Sarah Jenkins', email: 'sarah.j@fitmail.com', planType: 'Premium', cal: 1800, prot: 140 },
-    { name: 'Marcus Vance', email: 'marcus.v@gainz.net', planType: 'Elite', cal: 2800, prot: 180 },
-    { name: 'Chloe Lin', email: 'clin@designstudio.io', planType: 'Standard', cal: 2000, prot: 110 },
-    { name: 'David Koenig', email: 'dkoenig@techcorp.com', planType: 'Elite', cal: 2200, prot: 150 },
-    { name: 'Emily Watson', email: 'emily.watson@greenlife.org', planType: 'Basic', cal: 1600, prot: 90 },
+    // { name: 'Marcus Vance', email: 'marcus.v@gainz.net', planType: 'Elite', cal: 2800, prot: 180 },
+    // { name: 'Chloe Lin', email: 'clin@designstudio.io', planType: 'Standard', cal: 2000, prot: 110 },
+    // { name: 'David Koenig', email: 'dkoenig@techcorp.com', planType: 'Elite', cal: 2200, prot: 150 },
+    // { name: 'Emily Watson', email: 'emily.watson@greenlife.org', planType: 'Basic', cal: 1600, prot: 90 },
   ];
 
   for (let i = 0; i < count; i++) {
@@ -209,6 +211,7 @@ const generateSeededClients = (count: number): Client[] => {
       });
     }
   }
+  console.log(`Generated ${seeded.length} seeded clients for testing.`);
   return seeded;
 };
 
@@ -221,7 +224,7 @@ const initialProfile: CustomerProfile = {
   subscriberCount: 50,
 };
 
-const defaultClients = generateSeededClients(50);
+const defaultClients = generateSeededClients(1);
 
 export const useMealStore = create<MealState>()(
   persist(
@@ -345,6 +348,7 @@ export const useMealStore = create<MealState>()(
           
           if (profileUpdates.subscriberCount !== undefined) {
             const newCount = Math.max(1, profileUpdates.subscriberCount);
+            console.log("Updating subscriber count to:", profileUpdates);
             if (newCount > updatedClients.length) {
               const extraClients = generateSeededClients(newCount).slice(updatedClients.length);
               updatedClients = [...updatedClients, ...extraClients];
