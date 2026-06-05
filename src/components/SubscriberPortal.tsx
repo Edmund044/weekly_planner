@@ -136,22 +136,26 @@ export default function SubscriberPortal() {
     let activeDays = 0;
     let totalCals = 0;
     let totalProt = 0;
+    let totalMeals = 0;
 
     DAYS.forEach(day => {
       let dayCals = 0;
       let dayProt = 0;
       let hasOrdered = false;
+      let mealsOrdered = 0;
 
-      meals.filter(m => m.day === day).forEach(m => {
+      let orderedMeals = meals.filter(m => m.day === day).forEach(m => {
         if (!m.isSkipped) {
           hasOrdered = true;
           const stats = calculateMealStats(m);
           dayCals += stats.macros.calories;
           dayProt += stats.macros.protein;
+          mealsOrdered += 1;
         }
       });
 
       if (hasOrdered) {
+        totalMeals += mealsOrdered; // Increment totalMeals for each day with ordered meals
         activeDays++;
         totalCals += dayCals;
         totalProt += dayProt;
@@ -161,10 +165,10 @@ export default function SubscriberPortal() {
     const avgCals = activeDays > 0 ? Math.round(totalCals / activeDays) : 0;
     const avgProt = activeDays > 0 ? Math.round(totalProt / activeDays) : 0;
 
-    return { avgCals, avgProt };
+    return { avgCals, avgProt, totalMeals };
   };
 
-  const { avgCals, avgProt } = calculateAggregateAverages();
+  const { avgCals, avgProt, totalMeals } = calculateAggregateAverages();
 
   // Compliance scores
   const calCompliance = activeClient.dailyCalorieGoal > 0 
@@ -176,6 +180,7 @@ export default function SubscriberPortal() {
     : 0;
 
   const handleLockChoices = () => {
+    console.log(totalMeals + " meals to submit to kitchen system");
     setSimulationSuccess(true);
     setTimeout(() => {
       setSimulationSuccess(false);
@@ -443,6 +448,11 @@ export default function SubscriberPortal() {
         </div>
 
         <div>
+          <a 
+           href={`https://paystack.shop/pay/5l0rrwp1-z?amount=${totalMeals * 250}`}
+           target="_blank"
+           rel="noopener noreferrer"
+          >
           <button
             type="button"
             onClick={handleLockChoices}
@@ -451,6 +461,7 @@ export default function SubscriberPortal() {
             <CheckCircle className="h-4 w-4" />
             Lock In and Submit My Weekly Boxes 🚀
           </button>
+          </a>
         </div>
 
         {simulationSuccess && (
